@@ -1,10 +1,5 @@
 import App from './App.uvue'
 import GoEasy from '@/uni_modules/goeasy-js/goeasy'
-// #ifdef APP
-import {UniPlus} from "@/uni_modules/goeasy-js";
-const uniPlus = new UniPlus();
-GoEasy.installPlus(uniPlus);
-// #endif
 import { createSSRApp } from 'vue'
 
 GoEasy.init({

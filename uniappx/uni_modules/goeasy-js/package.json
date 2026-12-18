@@ -1,22 +1,22 @@
 {
-  "id": "goeasy-js",
-  "displayName": "GoEasy Websocket实时通讯和消息推送",
-  "version": "2.30.4",
-  "description": "websocket实时通讯, 通知栏推送。 支持H5、小程序、鸿蒙、安卓和iOS",
-  "keywords": [
-    "websocket",
-    "消息推送",
-    "厂商通道",
-    "自定义铃声",
-    "角标"
-],
+    "id": "goeasy-js",
+    "displayName": "GoEasy Websocket实时通讯和消息推送",
+    "version": "2.30.1",
+    "description": "websocket实时通讯, 通知栏推送。 支持H5、小程序、鸿蒙、安卓和iOS",
+    "keywords": [
+        "websocket",
+        "消息推送",
+        "厂商通道",
+        "自定义铃声",
+        "角标"
+    ],
   "repository": "https://gitee.com/goeasy-io/helloworld",
   "engines": {
     "HBuilderX": "^3.6.8",
-    "uni-app": "",
-    "uni-app-x": "^5.39"
+    "uni-app": "^3.1.0",
+    "uni-app-x": "^3.1.0"
   },
-  "dcloudext": {
+    "dcloudext": {
     "type": "uts",
     "sale": {
       "regular": {
@@ -24,7 +24,7 @@
       },
       "sourcecode": {
         "price": "0.00"
-      }
+    }
     },
     "contact": {
       "qq": ""
@@ -34,69 +34,53 @@
       "data": "无",
       "permissions": "无"
     },
-    "npmurl": "https://www.npmjs.com/package/goeasy",
-    "vapor": "√",
-    "darkmode": "√",
-    "i18n": "√",
-    "widescreen": "√"
+    "npmurl": "https://www.npmjs.com/package/goeasy"
   },
   "uni_modules": {
     "dependencies": [],
     "encrypt": [],
     "platforms": {
-      "client": {
-        "uni-app": {
-          "vue": {
-            "vue2": "-",
-            "vue3": "-"
-          },
-          "web": {
-            "safari": "-",
-            "chrome": "-"
-          },
-          "app": {
-            "vue": "-",
-            "nvue": "-",
-            "android": "-",
-            "ios": "-",
-            "harmony": "-"
-          },
-          "mp": {
-            "weixin": "-",
-            "alipay": "-",
-            "toutiao": "-",
-            "baidu": "-",
-            "kuaishou": "-",
-            "jd": "-",
-            "harmony": "-",
-            "qq": "-",
-            "lark": "-",
-            "xhs": "-"
-          },
-          "quickapp": {
-            "huawei": "-",
-            "union": "-"
-          }
-        },
-        "uni-app-x": {
-          "web": {
-            "safari": "√",
-            "chrome": "√"
-          },
-          "app": {
-            "android": "√",
-            "ios": "√",
-            "harmony": "√"
-          },
-          "mp": {
-            "weixin": "√"
-          }
-        }
-      },
       "cloud": {
-        "tcb": "x",
-        "aliyun": "x",
-        "alipay": "x"
+        "tcb": "y",
+        "aliyun": "y"
+      },
+      "client": {
+        "Vue": {
+          "vue2": "y",
+          "vue3": "y"
+        },
+        "App": {
+          "app-vue": "y",
+          "app-nvue": "y"
+        },
+        "H5-mobile": {
+          "Safari": "y",
+          "Android Browser": "y",
+          "微信浏览器(Android)": "y",
+          "QQ浏览器(Android)": "y"
+        },
+        "H5-pc": {
+          "Chrome": "y",
+          "IE": "y",
+          "Edge": "y",
+          "Firefox": "y",
+          "Safari": "y"
+        },
+        "小程序": {
+          "微信": "y",
+          "阿里": "y",
+          "百度": "y",
+          "字节跳动": "y",
+          "QQ": "y",
+          "钉钉": "y",
+          "快手": "y",
+          "飞书": "y",
+          "京东": "y"
+        },
+        "快应用": {
+          "华为": "y",
+          "联盟": "y"
+        }
       }
     }
   }
