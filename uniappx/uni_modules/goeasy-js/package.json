@@ -1,7 +1,7 @@
 {
   "id": "goeasy-js",
   "displayName": "GoEasy Websocket实时通讯和消息推送",
-  "version": "2.30.2",
+  "version": "2.30.4",
   "description": "websocket实时通讯, 通知栏推送。 支持H5、小程序、鸿蒙、安卓和iOS",
   "keywords": [
     "websocket",
@@ -13,14 +13,14 @@
   "repository": "https://gitee.com/goeasy-io/helloworld",
   "engines": {
     "HBuilderX": "^3.6.8",
-    "uni-app": "^5.39",
+    "uni-app": "",
     "uni-app-x": "^5.39"
   },
   "dcloudext": {
     "type": "uts",
     "sale": {
       "regular": {
-        "price": "0.01"
+        "price": "0.00"
       },
       "sourcecode": {
         "price": "0.00"
@@ -44,11 +44,6 @@
     "dependencies": [],
     "encrypt": [],
     "platforms": {
-      "cloud": {
-        "tcb": "√",
-        "aliyun": "√",
-        "alipay": "x"
-      },
       "client": {
         "uni-app": {
           "vue": {
@@ -97,6 +92,11 @@
             "weixin": "√"
           }
         }
+      },
+      "cloud": {
+        "tcb": "x",
+        "aliyun": "x",
+        "alipay": "x"
       }
     }
   }

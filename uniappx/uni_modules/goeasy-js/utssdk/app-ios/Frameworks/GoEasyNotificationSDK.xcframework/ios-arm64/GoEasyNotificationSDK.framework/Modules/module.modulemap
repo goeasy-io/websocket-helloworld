@@ -1,4 +1,0 @@
-framework module GoEasyNotificationSDK {
-  header "GoEasyNotificationSDK-Swift.h"
-  requires objc
-}

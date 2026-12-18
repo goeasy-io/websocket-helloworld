@@ -1,1 +1,5 @@
-vX€Õ“Ÿw<c#/‘9&Q—Ù9°Ä¿±u†×îåbu¨Ô ËÂ{9šæ°Èt«Ÿo9ˆôUõ[Ï$¹æÎ’â½íŠ©ëëÈá9–•Ù Æ™ü°5uëWÍþô34*¹Áöyªú["«{[¶èçÆ
+export class VersionHelper {
+    public static v(): string {
+        return "2.30.3";
+    }
+}
