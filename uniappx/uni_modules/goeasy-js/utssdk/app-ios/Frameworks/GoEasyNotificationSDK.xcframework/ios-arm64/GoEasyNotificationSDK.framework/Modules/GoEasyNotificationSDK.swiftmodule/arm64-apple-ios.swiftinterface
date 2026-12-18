@@ -1,0 +1,19 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 5.5.2 (swiftlang-1300.0.47.5 clang-1300.0.29.30)
+// swift-module-flags: -target arm64-apple-ios13.0 -enable-objc-interop -enable-library-evolution -swift-version 5 -enforce-exclusivity=checked -O -module-name GoEasyNotificationSDK
+import Foundation
+import Swift
+import UIKit
+import UserNotifications
+import _Concurrency
+@objc @_inheritsConvenienceInitializers final public class GoEasyNotificationManager : ObjectiveC.NSObject {
+  @objc override dynamic public init()
+  final public func regId(_ completion: @escaping (Swift.String) -> Swift.Void)
+  final public func regId(success: @escaping (Swift.String) -> Swift.Void, failed: @escaping (Swift.Error?) -> Swift.Void)
+  final public func registerDeviceToken(_ deviceToken: Foundation.Data)
+  final public func createLocalNotification(options: [Swift.AnyHashable : Any])
+  final public func setClientBadge(badge: Swift.Int)
+  final public func clearAll()
+  final public func onClick(_ callback: @escaping (Swift.String) -> Swift.Void)
+  @objc deinit
+}

@@ -1,0 +1,25 @@
+import App from './App.uvue'
+import GoEasy from '@/uni_modules/goeasy-js/goeasy'
+// #ifdef APP
+import {UniPlus} from "@/uni_modules/goeasy-js";
+const uniPlus = new UniPlus();
+GoEasy.installPlus(uniPlus);
+// #endif
+import { createSSRApp } from 'vue'
+
+GoEasy.init({
+	host: 'hangzhou.goeasy.io', // 若是新加坡区域：singapore.goeasy.io
+	appkey: 'BC-xxxx', // 请替换为您的 common key
+	notification: true,
+})
+
+GoEasy.notification.onClick((clickData) => {
+	console.log('点击通知栏：', clickData)
+})
+
+export function createApp() {
+	const app = createSSRApp(App)
+	return {
+		app,
+	}
+}

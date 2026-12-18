@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+	<application>
+		<!-- 华为 -->
+		<meta-data
+			android:name="com.huawei.hms.client.appid"
+			android:value="xx" />
+		<!-- 小米 -->
+		<meta-data
+			android:name="io.goeasy.xiaomi.app_id"
+			android:value="xx" />
+		<meta-data
+			android:name="io.goeasy.xiaomi.app_key"
+			android:value="xx" />
+		<!-- OPPO -->
+		<meta-data
+			android:name="io.goeasy.oppo.app_id"
+			android:value="xx" />
+		<meta-data
+			android:name="io.goeasy.oppo.app_key"
+			android:value="xx" />
+		<meta-data
+			android:name="io.goeasy.oppo.app_secret"
+			android:value="xx" />
+		<!-- vivo -->
+		<meta-data
+			android:name="com.vivo.push.api_key"
+			android:value="xx" />
+		<meta-data
+			android:name="com.vivo.push.app_id"
+			android:value="xx" />
+		<!-- 荣耀 -->
+		<meta-data
+			android:name="com.hihonor.push.app_id"
+			android:value="xx" />
+		<!-- FCM -->
+		<meta-data
+			android:name="io.goeasy.fcm.project_id"
+			android:value="xx" />
+		<meta-data
+			android:name="io.goeasy.fcm.app_id"
+			android:value="xx" />
+		<meta-data
+			android:name="io.goeasy.fcm.current_key"
+			android:value="xx" />
+	</application>
+</manifest>

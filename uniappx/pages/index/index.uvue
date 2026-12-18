@@ -1,0 +1,158 @@
+<template>
+	<view class="page">
+		<text class="title">GoEasy Websocket示例</text>
+		<text class="description">Uniapp X Hello world</text>
+
+		<view class="input-row">
+			<input class="msg-input" v-model="inputText" confirm-type="send" placeholder="请输入要发送的消息"
+				@confirm="sendMessage" />
+			<button class="send-btn" @click="sendMessage">发送</button>
+		</view>
+
+		<scroll-view class="msg-list" direction="vertical">
+			<view class="msg-item" v-for="(item, index) in messages" :key="index">
+				<text class="msg-time">{{ item.time }}</text>
+				<text class="msg-text">{{ item.text }}</text>
+			</view>
+		</scroll-view>
+	</view>
+</template>
+
+<script setup>
+	import GoEasy from '@/uni_modules/goeasy-js/goeasy'
+
+	const inputText = ref('')
+	const messages = ref<Array<{ time: string, text: string }>>([])
+
+	onLoad(async () => {
+		GoEasy.onStateChange((event) => {
+			append(`当前状态: ${event.current}, 尝试：${event.attempts}次`)
+		})
+		try {
+			await GoEasy.connect()
+			append('连接成功')
+			await GoEasy.ws.subscribe({
+				channels: ['demo_channel'],
+				onMessage: (message) => {
+					append(message.content)
+				},
+			})
+			append('订阅成功')
+		} catch (error) {
+			const err = error as any
+			append(`连接/订阅失败: [${err.code}] ${err.message}`)
+		}
+	})
+
+	async function sendMessage() {
+		const content = inputText.value.trim()
+		inputText.value = ''
+		try {
+			await GoEasy.ws.publish({
+				channel: 'demo_channel',
+				content: content,
+				notification: { // 定义通知栏推送
+					title: '您有一条新消息', // 通知栏提醒标题，仅显示于通知栏
+					body: content, // 通知栏提醒内容，仅显示于通知栏
+					sound: 'sound'
+				}
+			})
+		} catch (error) {
+			const err = error as any
+			append(`发送失败: [${err.code}] ${err.message}`)
+		}
+	}
+
+	function currentTime() : string {
+		return new Date().toTimeString().slice(0, 8)
+	}
+
+	function append(message : string) {
+		messages.value.unshift({ time: currentTime(), text: message })
+	}
+</script>
+
+<style>
+	.page {
+		flex: 1;
+		flex-direction: column;
+		padding: 0px 12px 12px 12px;
+		background-color: #f5f5f5;
+	}
+
+	.title {
+		margin: 0 0 6px 0;
+		font-size: 24px;
+		font-weight: bold;
+		color: #e53935;
+		text-align: center;
+	}
+
+	.description {
+		margin: 0 0 28px 0;
+		font-size: 18px;
+		color: #e53935;
+		text-align: center;
+	}
+
+	.input-row {
+		flex-direction: row;
+		align-items: center;
+		margin-bottom: 12px;
+	}
+
+	.msg-input {
+		flex: 1;
+		height: 40px;
+		padding: 0 12px;
+		font-size: 15px;
+		background-color: #ffffff;
+		border-width: 1px;
+		border-style: solid;
+		border-color: #cccccc;
+		border-radius: 6px;
+	}
+
+	.send-btn {
+		width: 76px;
+		height: 40px;
+		line-height: 40px;
+		margin-left: 8px;
+		padding-top: 0;
+		padding-right: 0;
+		padding-bottom: 0;
+		padding-left: 0;
+		font-size: 15px;
+		color: #e53935;
+		text-align: center;
+		background-color: #ffffff;
+		border-width: 0;
+		border-radius: 6px;
+	}
+
+	.msg-list {
+		flex: 1;
+		background-color: #ffffff;
+		border-width: 1px;
+		border-style: solid;
+		border-color: #cccccc;
+		border-radius: 6px;
+	}
+
+	.msg-item {
+		flex-direction: row;
+		padding: 5px 12px;
+	}
+
+	.msg-time {
+		width: 56px;
+		font-size: 13px;
+		color: #999999;
+	}
+
+	.msg-text {
+		flex: 1;
+		font-size: 14px;
+		color: #333333;
+	}
+</style>
