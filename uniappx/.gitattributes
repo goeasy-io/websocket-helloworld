@@ -1,0 +1,2 @@
+# Preserve XCFramework files byte for byte, including resources covered by code signatures.
+uni_modules/goeasy-js/utssdk/app-ios/Frameworks/*.xcframework/** -text

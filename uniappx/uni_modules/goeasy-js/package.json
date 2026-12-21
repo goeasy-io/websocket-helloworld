@@ -1,8 +1,8 @@
 {
   "id": "goeasy-js",
-  "displayName": "GoEasy Websocket实时通讯和消息推送",
-  "version": "2.30.5",
-  "description": "websocket实时通讯, 通知栏推送。 支持H5、小程序、鸿蒙、安卓和iOS",
+  "displayName": "GoEasy Websocket Uniapp X 实时通讯和消息推送",
+  "version": "2.30.8",
+  "description": "Websocket消息和通知推送, 支持 Web、微信小程序、鸿蒙HarmonyOS、安卓Android和iOS Swift",
   "keywords": [
     "websocket",
     "消息推送",
@@ -14,7 +14,7 @@
   "engines": {
     "HBuilderX": "^3.6.8",
     "uni-app": "",
-    "uni-app-x": "^5.39"
+    "uni-app-x": "^5.31"
   },
   "dcloudext": {
     "type": "uts",
@@ -89,7 +89,8 @@
             "harmony": "√"
           },
           "mp": {
-            "weixin": "√"
+            "weixin": "√",
+            "alipay": "-"
           }
         }
       },
