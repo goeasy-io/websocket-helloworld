@@ -2,7 +2,7 @@
   "id": "goeasy-js",
   "displayName": "GoEasy Websocket Uniapp X 实时通讯和消息推送",
   "version": "2.30.8",
-  "description": "Websocket消息和通知推送, 支持 Web、微信小程序、鸿蒙HarmonyOS、安卓Android和iOS Swift",
+  "description": "无需搭建websocket服务，几行代码，搞定消息实时推送！支持 Web、微信小程序、鸿蒙HarmonyOS、安卓Android和iOS Swift",
   "keywords": [
     "websocket",
     "消息推送",

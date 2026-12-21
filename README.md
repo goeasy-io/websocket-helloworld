@@ -13,26 +13,6 @@
 
 ### 体验在线示例和源码
 #### [GoEasy Websocket HelloWord在线体验(免注册)](https://www.goeasy.io/cn/ws/demos.html)
-#### 本项目源码说明
-
-包含web-vue3、uniapp-vue3、uniapp-nvue、微信小程序、android-kotlin、iOS共六个版本的GoEasy Webscoket消息推送示例
-
-````
-helloworld------------------包含十二个版本的Websocket消息推送Demo
-    ├── uniapp-vue----------------基于Uniapp，可直接编译为H5，微信小程序和App（iOS/Android），通知栏推送支持厂商通道
-    │    └── src-------------源码根目录  
-    │         └── README.MD--运行步骤
-    ├── uniapp-nvue---------------基于Uniapp，可直接编译为H5，微信小程序和App（iOS/Android），通知栏推送支持厂商通道
-    │    └── README.MD-------运行步骤
-    ├── web-vue3------------------PC版Demo，基于vue3开发   
-    │    └── README.MD-------运行步骤
-    ├── wx------------------------微信小程序原生开发
-    │    └── README.MD-------运行步骤
-    ├── android-kotlin------------Android原生，基于Kotlin开发
-    │    └── README.MD-------运行步骤
-    └── iOS-----------------------iOS原生，基于Swift开发
-         └── README.MD-------运行步骤
-````
 
 
 ### GoEasy优势

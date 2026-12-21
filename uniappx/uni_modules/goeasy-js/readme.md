@@ -1,6 +1,6 @@
 ## GoEasy Websocket Uniapp X实时消息推送，支持通知栏提醒
 
-* 无需搭建websocket服务，几行代码，搞定websocket消息实时推送！
+* 无需搭建websocket服务，几行代码，搞定消息实时推送！
 * 支持Uniapp X 开发 Web、微信小程序、鸿蒙HarmonyOS、安卓Android和iOS Swift
 
 ### 功能特性
@@ -9,7 +9,7 @@
 * 在线客户端列表，上下线提醒
 * 高并发、低延时，消息必达，支持百万级用户同时在线，每秒千万级消息实时必达
 
-### [Demo源码下载和在线体验（免注册）](https://www.goeasy.io/cn/ws/demos.html)
+### [Demo源码下载和在线体验](https://www.goeasy.io/cn/ws/demos.html)
 
 ### 应用场景
 * 系统/订单提醒：工单提醒 远程打印 语音播报 动态、评论提醒
