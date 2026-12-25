@@ -1,0 +1,6 @@
+{
+	"minSdkVersion": "21",
+	"dependencies": [
+		"androidx.lifecycle:lifecycle-process:2.6.2"
+	]
+}

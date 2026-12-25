@@ -1,0 +1,103 @@
+import { UTSAndroid } from 'io.dcloud.uts'
+import ProcessLifecycleOwner from "androidx.lifecycle.ProcessLifecycleOwner";
+import Lifecycle from "androidx.lifecycle.Lifecycle";
+import UTSGoEasyNotification from "io.goeasy.notification.UTSGoEasyNotification";
+import { JSPlus, JSPlusSDK } from "../interface.uts"
+import { VersionHelper } from '../common/version.uts'
+
+export class UniPlus implements JSPlus {
+
+	public notification : boolean = true;
+
+	constructor() {
+		const context = UTSAndroid.getAppContext()!
+		UTSGoEasyNotification.init(context);
+	}
+
+	isBackend() : boolean {
+		const state = ProcessLifecycleOwner.Companion.get().lifecycle.currentState
+		return state.isAtLeast(Lifecycle.State.STARTED) == false;
+	}
+
+	sdk() : JSPlusSDK {
+		const info : JSPlusSDK = {
+			n: "android",
+			v: VersionHelper.v()
+		}
+		return info;
+	}
+
+	private isNotificationEnabled() : boolean {
+		const context = UTSAndroid.getAppContext();
+		if (context == null) {
+			return false;
+		}
+		const notificationManager = androidx.core.app.NotificationManagerCompat.from(context);
+		return notificationManager.areNotificationsEnabled();
+	}
+
+	private requestNotificationPermission(
+		success : (granted : boolean) => void,
+		fail : (err : any) => void
+	) {
+		// Android 13 以下无需动态申请
+		if (android.os.Build.VERSION.SDK_INT < 33) {
+			success(true);
+			return;
+		}
+		// 已授权则直接返回
+		if (this.isNotificationEnabled()) {
+			success(true);
+			return;
+		}
+		const permissions = ["android.permission.POST_NOTIFICATIONS"];
+
+		UTSAndroid.requestSystemPermission(
+			UTSAndroid.getUniActivity()!,
+			permissions,
+			(_allRight : boolean, _grantedList : string[]) => {
+				// 回调成功不代表一定已授权，以实际检查结果为准
+				const enabled = this.isNotificationEnabled()
+				success(enabled);
+			},
+			(doNotAskAgain : boolean, grantedList : string[]) => {
+				// 用户拒绝或不再询问
+				fail({ doNotAskAgain, grantedList });
+			}
+		);
+	}
+
+	regId(success : (regId : string) => void, failed : (error : any) => void) {
+		this.requestNotificationPermission((enabled) => {
+			if (enabled) {
+				UTSGoEasyNotification.regId((regId : string) => {
+					success(regId);
+				});
+			} else {
+				failed({
+					code: "400",
+					message: "not granted"
+				});
+			}
+		}, (_error : any) => {
+			failed({
+				code: "400",
+				message: "not granted"
+			});
+		})
+	}
+
+	async createNotification(options : any) : Promise<void> {
+		let newOptions = options as UTSJSONObject
+		let toMap = newOptions.toMap()
+		UTSGoEasyNotification.createNotification(toMap);
+	}
+
+	setBadge(badge : number) {
+		UTSGoEasyNotification.setBadge(badge.toInt())
+	}
+
+	onClick(callback : (message : string) => void) {
+		UTSGoEasyNotification.onClick(callback);
+	}
+}

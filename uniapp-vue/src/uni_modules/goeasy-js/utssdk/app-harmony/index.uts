@@ -1,0 +1,60 @@
+import { BusinessError } from '@ohos.base';
+import notificationManager from '@ohos.notificationManager';
+import { GoEasyPlus } from 'goeasy_plus';
+import { JSPlusHarmony, JSPlusWebsocket, JSPlusSDK } from "../interface.uts"
+import { VersionHelper } from '../common/version.uts'
+
+export class UniPlus implements JSPlusHarmony {
+	private plus : GoEasyPlus;
+	public storage : any;
+	public notification : boolean = true;
+	public name : string;
+
+	constructor() {
+		const abilityContext = UTSHarmony.getUIAbilityContext();
+		this.plus = new GoEasyPlus(abilityContext, "uniappx", "harmony", VersionHelper.v());
+		this.name = this.plus.name;
+		this.storage = this.plus.storage;
+	}
+
+	isBackend() : boolean {
+		return this.plus.isBackend();
+	}
+
+	z() : any {
+		return this.plus.z();
+	}
+
+	sdk() : JSPlusSDK {
+		return this.plus.sdk();
+	}
+
+	ws(url : string) : JSPlusWebsocket {
+		return this.plus.ws(url);
+	}
+
+	regId(success : (regId : string) => void, failed : (error : any) => void) {
+		const context = UTSHarmony.getUIAbilityContext();
+		notificationManager.requestEnableNotification(context).then(() => {
+			this.plus.regId((regId : string) => {
+				success(regId);
+			}, (error : any) => {
+				failed(error);
+			})
+		}).catch((err : BusinessError) => {
+			failed(err);
+		});
+	}
+
+	async createNotification(options : any) : Promise<void> {
+		return await this.plus.createNotification(options);
+	}
+
+	setBadge(badge : number) {
+		this.plus.setBadge(badge as number);
+	}
+
+	onClick(callback : (message : string) => void) {
+		this.plus.onClick(callback);
+	}
+}

@@ -1,0 +1,5 @@
+{
+	"dependencies": {
+		"goeasy_plus": "./libs/goeasy_plus.har"
+	}
+}

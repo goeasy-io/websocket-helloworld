@@ -1,0 +1,31 @@
+import App from './App'
+import GoEasy from '@/uni_modules/goeasy-js/goeasy'
+
+GoEasy.init({
+	host: "hangzhou.goeasy.io", //应用所在的区域地址: 【hangzhou.goeasy.io |singapore.goeasy.io】
+	appkey: "BC-xxxx", // common key
+	// true表示支持通知栏提醒，false则表示不需要通知栏提醒
+	notification: true, //仅有效于app，小程序和H5将会被自动忽略
+});
+
+/****
+ * 点击APP通知栏消息触发，请将APP安装在手机上体验
+ * 可根据消息数据，执行不同的业逻辑，比如跳转到不同的页面，或显示不同的内容
+ */
+GoEasy.notification.onClick((clickData) => {
+	console.log("User clicked the notification:", clickData);
+});
+
+// #ifdef VUE3
+import {
+	createSSRApp
+} from 'vue'
+
+export function createApp() {
+	const app = createSSRApp(App)
+	return {
+		app
+	}
+}
+
+// #endif

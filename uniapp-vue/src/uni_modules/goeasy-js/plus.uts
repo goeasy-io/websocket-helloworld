@@ -1,0 +1,7 @@
+import GoEasy from "./goeasy.esm.min.js"
+// #ifdef APP
+import { UniPlus } from "@/uni_modules/goeasy-js";
+const uniPlus = new UniPlus();
+GoEasy.installPlus(uniPlus);
+// #endif
+export { GoEasy as default };

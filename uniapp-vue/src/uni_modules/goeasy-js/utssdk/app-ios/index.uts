@@ -1,0 +1,77 @@
+import { AnyHashable } from "Swift";
+import { UTSiOSHookProxy } from "DCloudUTSFoundation";
+import { Data, NSError } from "Foundation";
+import { UIApplication } from "UIKit";
+import * as GoEasyPlus from "GoEasyPlus";
+import { JSPlus, JSPlusSDK } from "../interface.uts"
+import { VersionHelper } from '../common/version.uts'
+
+let notificationManager : GoEasyPlus.GoEasyNotificationManager | null = null;
+function manager() : GoEasyPlus.GoEasyNotificationManager {
+	return notificationManager!;
+}
+
+export class UniPlus implements JSPlus {
+
+	public notification : boolean = true;
+
+	isBackend() : boolean {
+		return UIApplication.shared.applicationState == UIApplication.State.background;
+	}
+
+	sdk() : JSPlusSDK {
+		const info : JSPlusSDK = {
+			n: "ios",
+			v: VersionHelper.v()
+		}
+		return info;
+	}
+
+	regId(success : (regId : string) => void, failed : (error : any) => void) {
+		manager().regId(success = (regId : string) => {
+			success(regId);
+		}, failed = (error : any) => {
+			failed(error);
+		});
+	}
+
+	async createNotification(options : any) : Promise<void> {
+		manager().createLocalNotification(
+			options = options as [AnyHashable: Any]
+		);
+	}
+
+	setBadge(badge : number) {
+		manager().setClientBadge(badge = badge.intValue)
+	}
+
+	onClick(callback : (message : string) => void) {
+		manager().onClick((clickData : string) => {
+			callback(clickData)
+		})
+	}
+}
+
+
+export class AppHookProxy implements UTSiOSHookProxy {
+	onCreate() {
+
+	}
+
+	applicationDidFinishLaunchingWithOptions(application : UIApplication | null, launchOptions : Map<UIApplication.LaunchOptionsKey, any> | null = null) : boolean {
+		notificationManager = new GoEasyPlus.GoEasyNotificationManager();
+		return true;
+	}
+
+	didRegisterForRemoteNotifications(token : Data | null) {
+		if (token == null) {
+			return;
+		}
+		manager().registerDeviceToken(token!);
+	}
+
+	didFailToRegisterForRemoteNotifications(error : NSError | null) {
+		console.error("Failed to register for remote notifications:", error)
+	}
+
+}

@@ -1,0 +1,31 @@
+export interface JSPlusWsMessageEvent {
+    data: string | ArrayBuffer;
+}
+
+export interface JSPlusWebsocket {
+    onopen: (() => void) | null;
+    onclose: (() => void) | null;
+    onmessage: ((ev: JSPlusWsMessageEvent) => void) | null;
+    onerror: ((err: any) => void) | null;
+    send(data: string | ArrayBuffer): void;
+    close(code?: number, reason?: string): void;
+}
+
+export type JSPlusSDK = {
+    n: string;
+    v: string;
+}
+
+export interface JSPlus {
+    notification: boolean;
+    isBackend(): boolean;
+	sdk(): JSPlusSDK;
+    regId(onSuccess: (regId: string) => void, onFailed: (error: any) => void): void;
+    createNotification(data: any): Promise<void>;
+    setBadge(badge: number): void;
+    onClick(callback: (clickData: string) => void): void;
+}
+
+export interface JSPlusHarmony extends JSPlus {
+    ws(uri: string): JSPlusWebsocket;
+}

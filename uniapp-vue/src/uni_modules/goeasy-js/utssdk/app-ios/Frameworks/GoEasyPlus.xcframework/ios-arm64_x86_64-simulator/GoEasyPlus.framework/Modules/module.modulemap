@@ -1,0 +1,4 @@
+framework module GoEasyPlus {
+  header "GoEasyPlus-Swift.h"
+  requires objc
+}
